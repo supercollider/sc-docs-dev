@@ -38,7 +38,9 @@ var scdoc_sc_version = '3.15.0-dev';
 <li class='toc3'><a href='#*writeOnce'>writeOnce</a> </li>
 <li class='toc3'><a href='#*warnAboutLargeSynthDefs'>warnAboutLargeSynthDefs</a> </li>
 <li class='toc2'><a href='#Inherited%20class%20methods'>Inherited class methods</a></li>
-</ul><li class='toc1'><a href='#instancemethods'>Instance methods</a></li>
+<li class='toc2'><a href='#Undocumented%20class%20methods'>Undocumented class methods</a></li>
+<ul class='toc'><li class='toc3'><a href='#*version'>version</a> </li>
+</ul></ul><li class='toc1'><a href='#instancemethods'>Instance methods</a></li>
 <ul class='toc'><li class='toc3'><a href='#-add'>add</a> </li>
 <li class='toc3'><a href='#-name'>name</a> </li>
 <li class='toc3'><a href='#-func'>func</a> </li>
@@ -63,6 +65,9 @@ var scdoc_sc_version = '3.15.0-dev';
 <li class='toc3'><a href='#-addNonControl'>addNonControl</a> </li>
 <li class='toc3'><a href='#-addTr'>addTr</a> </li>
 <li class='toc3'><a href='#-addUGen'>addUGen</a> </li>
+<li class='toc3'><a href='#-allocateLocalAudioBus'>allocateLocalAudioBus</a> </li>
+<li class='toc3'><a href='#-allocateLocalBuffer'>allocateLocalBuffer</a> </li>
+<li class='toc3'><a href='#-allocateLocalControlBus'>allocateLocalControlBus</a> </li>
 <li class='toc3'><a href='#-asBytes'>asBytes</a> </li>
 <li class='toc3'><a href='#-asDefName'>asDefName</a> </li>
 <li class='toc3'><a href='#-asSynthDef'>asSynthDef</a> </li>
@@ -92,9 +97,11 @@ var scdoc_sc_version = '3.15.0-dev';
 <li class='toc3'><a href='#-initBuild'>initBuild</a> </li>
 <li class='toc3'><a href='#-initTopoSort'>initTopoSort</a> </li>
 <li class='toc3'><a href='#-loadReconstructed'>loadReconstructed</a> </li>
-<li class='toc3'><a href='#-maxLocalBufs'>maxLocalBufs</a> </li>
+<li class='toc3'><a href='#-localAudioBusChannels'>localAudioBusChannels</a> </li>
+<li class='toc3'><a href='#-localControlBusChannels'>localControlBusChannels</a> </li>
 <li class='toc3'><a href='#-metadata'>metadata</a> </li>
 <li class='toc3'><a href='#-numChannels'>numChannels</a> </li>
+<li class='toc3'><a href='#-numLocalBufs'>numLocalBufs</a> </li>
 <li class='toc3'><a href='#-optimizeGraph'>optimizeGraph</a> </li>
 <li class='toc3'><a href='#-rate'>rate</a> </li>
 <li class='toc3'><a href='#-reblock'>reblock</a> </li>
@@ -127,7 +134,7 @@ var scdoc_sc_version = '3.15.0-dev';
 <div id='summary'>Client-side representation of a synth definition</div>
 </div>
 <div class='subheader'>
-<div id='filename'>Source: <a href='https://github.com/supercollider/supercollider/tree/develop/SCClassLibrary/Common/Audio/SynthDef.sc' title='/usr/local/share/SuperCollider/SCClassLibrary/Common/Audio/SynthDef.sc'>SynthDef.sc</a></div><div id='subclasses'>Subclasses: <a href="../Classes/ProxySynthDef.html">ProxySynthDef</a>, <a href="../Classes/SynthDefOld.html">SynthDefOld</a></div>
+<div id='filename'>Source: <a href='https://github.com/supercollider/supercollider/tree/develop/SCClassLibrary/Common/Audio/SynthDef.sc' title='/usr/local/share/SuperCollider/SCClassLibrary/Common/Audio/SynthDef.sc'>SynthDef.sc</a></div><div id='subclasses'>Subclasses: <a href="../Classes/ProxySynthDef.html">ProxySynthDef</a>, <a href="../Classes/SynthDefV2.html">SynthDefV2</a></div>
 <div id='related'>See also: <a href="./../Classes/Synth.html">Synth</a>, <a href="./../Reference/Synth-Definition-File-Format.html">Synth Definition File Format</a>, <a href="./../Classes/SynthDesc.html">SynthDesc</a></div>
 </div>
 <h2><a class='anchor' name='description'>Description</a></h2>
@@ -226,7 +233,9 @@ d.allControlNames;</textarea>
 <h3 class='method-code'><span class='method-prefix'>SynthDef.</span><a class='method-name' name='*warnAboutLargeSynthDefs' href='./../Overviews/Methods.html#warnAboutLargeSynthDefs'>warnAboutLargeSynthDefs</a> = value</h3>
 <div class='method'>
 <p>When a SynthDef is too large to be sent to a local server in a standard OSC message, it is written to disk and the server loads it from there instead. If <code>warnAboutLargeSynthDefs</code> is set to true, it will warn that this is happening. There will always be a warning for remote servers.</div><h3><a class='anchor' name='Inherited%20class%20methods'>Inherited class methods</a></h3>
-<div id='inheritedclassmets'></div><h2><a class='anchor' name='instancemethods'>Instance Methods</a></h2>
+<div id='inheritedclassmets'></div><h3><a class='anchor' name='Undocumented%20class%20methods'>Undocumented class methods</a></h3>
+<h3 class='method-code'><span class='method-prefix'>SynthDef.</span><a class='method-name' name='*version' href='./../Overviews/Methods.html#version'>version</a></h3>
+<h2><a class='anchor' name='instancemethods'>Instance Methods</a></h2>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-add' href='./../Overviews/Methods.html#add'>add</a>(<span class='argstr'>libname</span>, <span class='argstr'>completionMsg</span>, <span class='argstr'>keepDef: true</span>)</h3>
 <div class='method'>
 <p>Adds the synthdef to the <a href="./../Classes/SynthDescLib.html">SynthDescLib</a> specified by libname, and sends it to the library's servers. No defFile is written; all operations take place in memory.<h4>Discussion:</h4>
@@ -285,6 +294,9 @@ SynthDef(\help_synth, { |out, freq = 800, sustain = 1, amp = 0.1|
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-addNonControl' href='./../Overviews/Methods.html#addNonControl'>addNonControl</a>(<span class='argstr'>name</span>, <span class='argstr'>values</span>)</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-addTr' href='./../Overviews/Methods.html#addTr'>addTr</a>(<span class='argstr'>name</span>, <span class='argstr'>values</span>)</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-addUGen' href='./../Overviews/Methods.html#addUGen'>addUGen</a>(<span class='argstr'>ugen</span>)</h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-allocateLocalAudioBus' href='./../Overviews/Methods.html#allocateLocalAudioBus'>allocateLocalAudioBus</a>(<span class='argstr'>numChannels</span>)</h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-allocateLocalBuffer' href='./../Overviews/Methods.html#allocateLocalBuffer'>allocateLocalBuffer</a></h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-allocateLocalControlBus' href='./../Overviews/Methods.html#allocateLocalControlBus'>allocateLocalControlBus</a>(<span class='argstr'>numChannels</span>)</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-asBytes' href='./../Overviews/Methods.html#asBytes'>asBytes</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-asDefName' href='./../Overviews/Methods.html#asDefName'>asDefName</a></h3>
 <div class='extmethod'>From extension in <a href='https://github.com/supercollider/supercollider/tree/develop/SCClassLibrary/Common/Control/asDefName.sc'>/usr/local/share/SuperCollider/SCClassLibrary/Common/Control/asDefName.sc</a></div>
@@ -328,12 +340,13 @@ SynthDef(\help_synth, { |out, freq = 800, sustain = 1, amp = 0.1|
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-initBuild' href='./../Overviews/Methods.html#initBuild'>initBuild</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-initTopoSort' href='./../Overviews/Methods.html#initTopoSort'>initTopoSort</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-loadReconstructed' href='./../Overviews/Methods.html#loadReconstructed'>loadReconstructed</a>(<span class='argstr'>server</span>, <span class='argstr'>completionMsg</span>)</h3>
-<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-maxLocalBufs' href='./../Overviews/Methods.html#maxLocalBufs'>maxLocalBufs</a></h3>
-<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-maxLocalBufs' href='./../Overviews/Methods.html#maxLocalBufs'>maxLocalBufs</a> = value</h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-localAudioBusChannels' href='./../Overviews/Methods.html#localAudioBusChannels'>localAudioBusChannels</a></h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-localControlBusChannels' href='./../Overviews/Methods.html#localControlBusChannels'>localControlBusChannels</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-metadata' href='./../Overviews/Methods.html#metadata'>metadata</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-metadata' href='./../Overviews/Methods.html#metadata'>metadata</a> = value</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-numChannels' href='./../Overviews/Methods.html#numChannels'>numChannels</a></h3>
 <div class='extmethod'>From extension in <a href='https://github.com/supercollider/supercollider/tree/develop/SCClassLibrary/JITLib/ProxySpace/wrapForNodeProxy.sc'>/usr/local/share/SuperCollider/SCClassLibrary/JITLib/ProxySpace/wrapForNodeProxy.sc</a></div>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-numLocalBufs' href='./../Overviews/Methods.html#numLocalBufs'>numLocalBufs</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-optimizeGraph' href='./../Overviews/Methods.html#optimizeGraph'>optimizeGraph</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-rate' href='./../Overviews/Methods.html#rate'>rate</a></h3>
 <div class='extmethod'>From extension in <a href='https://github.com/supercollider/supercollider/tree/develop/SCClassLibrary/JITLib/ProxySpace/wrapForNodeProxy.sc'>/usr/local/share/SuperCollider/SCClassLibrary/JITLib/ProxySpace/wrapForNodeProxy.sc</a></div>
@@ -349,7 +362,7 @@ SynthDef(\help_synth, { |out, freq = 800, sustain = 1, amp = 0.1|
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-widthFirstUGens' href='./../Overviews/Methods.html#widthFirstUGens'>widthFirstUGens</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-widthFirstUGens' href='./../Overviews/Methods.html#widthFirstUGens'>widthFirstUGens</a> = value</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-writeConstants' href='./../Overviews/Methods.html#writeConstants'>writeConstants</a>(<span class='argstr'>file</span>)</h3>
-<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-writeDef' href='./../Overviews/Methods.html#writeDef'>writeDef</a>(<span class='argstr'>file</span>, <span class='argstr'>version: 3</span>)</h3>
+<h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-writeDef' href='./../Overviews/Methods.html#writeDef'>writeDef</a>(<span class='argstr'>file</span>)</h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-writeOnce' href='./../Overviews/Methods.html#writeOnce'>writeOnce</a>(<span class='argstr'>dir</span>, <span class='argstr'>mdPlugin</span>)</h3>
 <h2><a class='anchor' name='examples'>Examples</a></h2>
 <h3><a class='anchor' name='Basic'>Basic</a></h3>

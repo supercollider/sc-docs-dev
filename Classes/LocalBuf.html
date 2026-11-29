@@ -59,7 +59,7 @@ var scdoc_sc_version = '3.15.0-dev';
 <p>number of frames (default: 1)<tr><td class='argumentname'>numChannels<td class='argumentdesc'>
 <p>number of channels for multiple channel buffers (default: 1)</table><h4>Returns:</h4>
 <div class='returnvalue'>
-<p>a new buffer — the ugen outputs its buffer number and can thus be used in any other ugen that requires a buffer number input.</div></div><h3 class='method-code'><span class='method-prefix'>LocalBuf.</span><a class='method-name' name='*newFrom' href='./../Overviews/Methods.html#newFrom'>newFrom</a>(<span class='argstr'>list</span>)</h3>
+<p>a new buffer — the ugen outputs its buffer number and can thus be used in any other ugen that requires a buffer number input.<div class='warning'><span class='warninglabel'>WARNING:</span> The buffer data is <strong>not</strong> zeroed automatically and therefore initially contains garbage! The user is expected to clear the buffer themselves if necessary (see <a href="#-clear">-clear</a>).</div></div></div><h3 class='method-code'><span class='method-prefix'>LocalBuf.</span><a class='method-name' name='*newFrom' href='./../Overviews/Methods.html#newFrom'>newFrom</a>(<span class='argstr'>list</span>)</h3>
 <div class='method'>
 <p>Allocates a new buffer from a given list of values<h4>Arguments:</h4>
 <table class='arguments'>
@@ -76,8 +76,7 @@ var scdoc_sc_version = '3.15.0-dev';
 <div class='method'>
 <p>set the buffer slots with a list of values.<h4>Discussion:</h4>
 
-<p>If list is smaller than numFrames, it will only set part of the buffer. The list may be two-dimensional for numChannels &gt; 1. offset is the starting index (default: 0)<div class='warning'><span class='warninglabel'>WARNING:</span> SynthDef permits a maximum of 65536 (2**16) unique constant values in one definition. A very large array of distinct values can corrupt the SynthDef's binary format. If you need a large buffer to be pre-initialized with signal data, it is strongly recommended to use <a href="./../Classes/Buffer.html">Buffer</a> instead.</div>
-<p>If the buffer is large but holds a smaller number of unique values, e.g. <code>Array.fill(88200, { #[0, 0.25, 0.5, 0.75, 1.0].choose })</code>, this is no problem. SynthDef compacts the large array for the list of constants.<div class='codeMirrorContainer'><textarea class='editor'>SynthDef(\bigLocalBuf, {
+<p>If list is smaller than numFrames, it will only set part of the buffer. The list may be two-dimensional for numChannels &gt; 1. offset is the starting index (default: 0)<div class='codeMirrorContainer'><textarea class='editor'>SynthDef(\bigLocalBuf, {
     LocalBuf(88200).set(Array.fill(88200, { #[0, 0.25, 0.5, 0.75, 1.0].choose }))
 }).add;
 
@@ -86,9 +85,10 @@ SynthDescLib.at(\bigLocalBuf).constants;
 <button class='copy-button' aria-label='Copy code'><span class='copy-ico'>⧉</span><span class='check-ico'>✔</span></button></div>
 </div><h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-clear' href='./../Overviews/Methods.html#clear'>clear</a></h3>
 <div class='method'>
-<p>set the buffer slot to zero.<h4>Discussion:</h4>
+<p>set the buffer data to zero.<h4>Discussion:</h4>
 
-<p>This is important when randomly accessing buffer slots (e.g. with a BufRd) or not overwriting them. Clear is not an efficient real time operation for larger buffers, so it should be only used when really needed - but then it is essential: a LocalBuf is "created" in each new synth, and it may reuse old space. So if an older synth has already ended, this part of memory may be the same as the new synth's.</div><h3><a class='anchor' name='Inherited%20instance%20methods'>Inherited instance methods</a></h3>
+<p>A LocalBuf is created in each new Synth and the buffer data is <strong>not</strong> zeroed automatically. This means that the buffer initially contains garbage, unless it is explicitly initialized, e.g. with <a href="#-newFrom">-newFrom</a> or <a href="#-set">-set</a>. This can be a problem with certain access patterns, for example, when randomly reading buffer frames with a BufRd.
+<p><code>clear</code> is not an efficient real time operation for larger buffers, so it should be only used when really needed - but then it is essential.</div><h3><a class='anchor' name='Inherited%20instance%20methods'>Inherited instance methods</a></h3>
 <div id='inheritedinstmets'></div><h3><a class='anchor' name='Undocumented%20instance%20methods'>Undocumented instance methods</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-numChannels' href='./../Overviews/Methods.html#numChannels'>numChannels</a></h3>
 <h3 class='method-code'><span class='method-prefix'>.</span><a class='method-name' name='-numFrames' href='./../Overviews/Methods.html#numFrames'>numFrames</a></h3>
